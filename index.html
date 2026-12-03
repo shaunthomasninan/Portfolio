@@ -1,38 +1,62 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="light">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Shaun Thomas Ninan — Frontend Developer & Project Manager</title>
+  <title>Shaun Thomas Ninan — Frontend Developer &amp; Project Manager</title>
   <meta name="description" content="Portfolio of Shaun Thomas Ninan — frontend developer (Vue, Nuxt, Node.js) and project manager building booking, wildlife and education platforms for government, NGO and commercial clients.">
-  <meta name="theme-color" content="#0b0d12">
-  <meta property="og:title" content="Shaun Thomas Ninan — Frontend Developer & Project Manager">
+  <meta name="theme-color" content="#f8fafc">
+  <meta property="og:title" content="Shaun Thomas Ninan — Frontend Developer &amp; Project Manager">
   <meta property="og:description" content="I build web platforms and lead the teams that ship them.">
   <meta property="og:type" content="website">
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='24' fill='%230b0d12'/><text x='50' y='68' font-size='56' font-family='sans-serif' font-weight='700' text-anchor='middle' fill='%237c9cff'>ST</text></svg>">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%230f172a'/><text x='50' y='67' font-size='52' font-family='sans-serif' font-weight='700' text-anchor='middle' fill='%23ffffff'>ST</text></svg>">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Sora:wght@500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=4">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <script>
+    (() => {
+      try {
+        const saved = localStorage.getItem("portfolio-theme");
+        const theme = saved === "dark" || saved === "light" ? saved : "light";
+        document.documentElement.setAttribute("data-theme", theme);
+        const meta = document.querySelector('meta[name="theme-color"]');
+        if (meta) meta.setAttribute("content", theme === "dark" ? "#0b1120" : "#f8fafc");
+      } catch (_) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="styles.css?v=5">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
   <div class="scroll-progress" aria-hidden="true"></div>
-  <div class="cursor-glow" aria-hidden="true"></div>
 
   <header class="site-header" id="top">
     <nav class="nav container" aria-label="Primary">
-      <a class="logo" href="#top" aria-label="Home">ST<span>.</span></a>
-      <button class="nav-toggle" aria-expanded="false" aria-controls="nav-links" aria-label="Toggle menu">
-        <span></span><span></span>
-      </button>
-      <ul class="nav-links" id="nav-links">
-        <li><a href="#about">About</a></li>
-        <li><a href="#skills">Skills</a></li>
-        <li><a href="#projects">Projects</a></li>
-        <li><a href="#experience">Experience</a></li>
-        <li><a class="btn btn-small" href="#contact">Let’s talk</a></li>
-      </ul>
+      <a class="logo" href="#top" aria-label="Shaun Thomas Ninan — Home">
+        <span class="logo-mark" aria-hidden="true">ST</span>
+        <span class="logo-text">Shaun Thomas Ninan</span>
+      </a>
+      <div class="nav-right">
+        <ul class="nav-links" id="nav-links">
+          <li><a href="#about">About</a></li>
+          <li><a href="#skills">Skills</a></li>
+          <li><a href="#projects">Projects</a></li>
+          <li><a href="#experience">Experience</a></li>
+          <li class="nav-cta-item"><a class="btn btn-small" href="#contact">Let’s talk</a></li>
+        </ul>
+        <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to dark theme" title="Toggle theme">
+          <svg class="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+          <svg class="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
+        <button class="nav-toggle" aria-expanded="false" aria-controls="nav-links" aria-label="Toggle menu">
+          <span></span><span></span>
+        </button>
+      </div>
     </nav>
   </header>
 
@@ -40,28 +64,38 @@
     <!-- HERO -->
     <section class="hero-wrap">
       <div class="hero-bg" aria-hidden="true">
-        <span class="blob b1"></span><span class="blob b2"></span><span class="blob b3"></span>
+        <div class="hero-ambient"></div>
         <div class="grid-lines"></div>
       </div>
-    <div class="hero container">
-      <p class="eyebrow reveal">Hi, I’m <strong>Shaun Thomas Ninan</strong> 👋</p>
-      <h1 aria-label="I build web platforms and lead the teams that ship them.">
-        <span class="line" aria-hidden="true"><span style="--i:0">I build web platforms</span></span>
-        <span class="line" aria-hidden="true"><span style="--i:1">and <span class="gradient-text">lead the teams</span></span></span>
-        <span class="line" aria-hidden="true"><span style="--i:2">that ship them.</span></span>
-      </h1>
-      <p class="role mono reveal"><span class="prompt">~/shaun $</span> <span id="typed" data-words="frontend developer|project manager|full-stack engineer|Vue &amp; Nuxt builder">frontend developer</span><span class="caret" aria-hidden="true"></span></p>
-      <p class="lead reveal">Frontend developer and project manager with full-stack experience, delivering live booking, wildlife-conservation, education and healthcare platforms for government, NGO and commercial clients.</p>
-      <div class="hero-actions reveal">
-        <a class="btn" href="#projects">View my work</a>
-        <a class="btn btn-ghost" href="#contact">Get in touch</a>
+      <div class="hero container">
+        <p class="eyebrow reveal">
+          <span class="status-dot" aria-hidden="true"></span>
+          <span>Shaun Thomas Ninan · Frontend Developer &amp; Project Manager</span>
+        </p>
+        <h1 aria-label="I build web platforms and lead the teams that ship them.">
+          <span class="line" aria-hidden="true"><span style="--i:0">I build web platforms</span></span>
+          <span class="line" aria-hidden="true"><span style="--i:1">and <span class="accent-text">lead the teams</span></span></span>
+          <span class="line" aria-hidden="true"><span style="--i:2">that ship them.</span></span>
+        </h1>
+        <p class="role reveal">
+          <span class="role-label">Focus:</span>
+          <span id="typed" data-words="Frontend Engineering|Technical Project Management|Full-Stack Delivery|Vue &amp; Nuxt Architecture">Frontend Engineering</span><span class="caret" aria-hidden="true"></span>
+        </p>
+        <p class="lead reveal">Frontend developer and project manager with full-stack experience, delivering live booking, wildlife-conservation, education and healthcare platforms for government, NGO and commercial clients.</p>
+        <div class="hero-actions reveal">
+          <a class="btn" href="#projects">View my work</a>
+          <a class="btn btn-ghost" href="#contact">Get in touch</a>
+          <a class="btn btn-subtle" href="resume.pdf" download="Shaun_Thomas_Ninan_Resume.pdf">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            Résumé
+          </a>
+        </div>
+        <ul class="stats reveal" aria-label="Highlights">
+          <li><strong data-count="3" data-suffix="+">3+</strong><span>Years experience</span></li>
+          <li><strong data-count="19" data-suffix="+">19+</strong><span>Platforms built or managed</span></li>
+          <li><strong data-count="400" data-suffix="+">400+</strong><span>Commits on Periyar Tiger Reserve</span></li>
+        </ul>
       </div>
-      <ul class="stats reveal" aria-label="Highlights">
-        <li><strong data-count="3" data-suffix="+">3+</strong><span>Years experience</span></li>
-        <li><strong data-count="19" data-suffix="+">19+</strong><span>Platforms built or managed</span></li>
-        <li><strong data-count="400" data-suffix="+">400+</strong><span>Commits on Periyar Tiger Reserve</span></li>
-      </ul>
-    </div>
     </section>
 
     <!-- TECH MARQUEE -->
@@ -75,7 +109,10 @@
 
     <!-- ABOUT -->
     <section class="section container" id="about">
-      <h2 class="section-title reveal"><span class="mono">01</span> About me</h2>
+      <div class="section-head reveal">
+        <span class="section-kicker mono">01 / Profile</span>
+        <h2 class="section-title">About me</h2>
+      </div>
       <div class="about-grid">
         <div class="about-text reveal">
           <p>I’m a frontend developer who works across the full stack — Vue and Nuxt on the front, Node.js, Express and MongoDB behind them — with production experience on live, revenue-generating booking systems for the <strong>Kerala Forest Department</strong>.</p>
@@ -83,7 +120,13 @@
           <p>I’m also a contract developer with the <strong>Wildlife Trust of India</strong>, helping maintain HAWK, a wildlife crime management system used by forest departments. I take ownership seriously — whether that’s a payment settlement bug or a release date.</p>
         </div>
         <aside class="about-card reveal" aria-label="Quick facts">
-          <div class="avatar" aria-hidden="true">ST</div>
+          <div class="about-card-header">
+            <div class="avatar" aria-hidden="true">ST</div>
+            <div>
+              <p class="about-name">Shaun Thomas Ninan</p>
+              <p class="status"><i aria-hidden="true"></i> Available for select projects</p>
+            </div>
+          </div>
           <dl>
             <div><dt>Location</dt><dd>Kottayam, Kerala, India</dd></div>
             <div><dt>Role</dt><dd>Frontend Developer &amp; Project Manager</dd></div>
@@ -96,9 +139,15 @@
 
     <!-- SKILLS -->
     <section class="section container" id="skills">
-      <h2 class="section-title reveal"><span class="mono">02</span> Skills</h2>
+      <div class="section-head reveal">
+        <span class="section-kicker mono">02 / Capabilities</span>
+        <h2 class="section-title">Skills &amp; expertise</h2>
+      </div>
       <div class="skills-grid">
-        <article class="card reveal">
+        <article class="card skill-card reveal">
+          <div class="skill-icon" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+          </div>
           <h3>Frontend</h3>
           <ul class="chips">
             <li>Vue 2 &amp; 3</li><li>Nuxt 3 (SSR, SEO)</li><li>JavaScript (ES6+)</li><li>TypeScript</li>
@@ -106,7 +155,10 @@
             <li>Leaflet</li><li>Google Maps</li><li>ApexCharts</li><li>Highcharts</li><li>Chart.js</li><li>Socket.io</li><li>Vite</li>
           </ul>
         </article>
-        <article class="card reveal">
+        <article class="card skill-card reveal">
+          <div class="skill-icon" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="8" rx="2" ry="2"/><rect x="2" y="14" width="20" height="8" rx="2" ry="2"/><line x1="6" y1="6" x2="6.01" y2="6"/><line x1="6" y1="18" x2="6.01" y2="18"/></svg>
+          </div>
           <h3>Backend &amp; integrations</h3>
           <ul class="chips">
             <li>Node.js</li><li>Express</li><li>MongoDB</li><li>Mongoose</li><li>REST APIs</li>
@@ -114,7 +166,10 @@
             <li>PDF tickets &amp; QR codes</li><li>Nodemailer</li><li>SMS</li><li>Cron schedulers</li><li>AWS S3</li>
           </ul>
         </article>
-        <article class="card reveal">
+        <article class="card skill-card reveal">
+          <div class="skill-icon" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+          </div>
           <h3>Project management</h3>
           <ul class="chips">
             <li>Requirement gathering</li><li>PRD documentation</li><li>Scope management</li>
@@ -127,11 +182,15 @@
 
     <!-- PROJECTS -->
     <section class="section container" id="projects">
-      <h2 class="section-title reveal"><span class="mono">03</span> Selected projects</h2>
+      <div class="section-head reveal">
+        <span class="section-kicker mono">03 / Case Studies</span>
+        <h2 class="section-title">Selected projects</h2>
+      </div>
       <div class="filters reveal" role="group" aria-label="Filter projects">
-        <button class="filter is-active" data-filter="all" aria-pressed="true">All</button>
-        <button class="filter" data-filter="dev" aria-pressed="false">Development</button>
-        <button class="filter" data-filter="pm" aria-pressed="false">Management</button>
+        <span class="filter-indicator" aria-hidden="true"></span>
+        <button class="filter is-active" data-filter="all" aria-pressed="true">All <span class="filter-count">19</span></button>
+        <button class="filter" data-filter="dev" aria-pressed="false">Development <span class="filter-count">14</span></button>
+        <button class="filter" data-filter="pm" aria-pressed="false">Management <span class="filter-count">10</span></button>
       </div>
 
       <div class="projects-grid">
@@ -310,7 +369,10 @@
 
     <!-- EXPERIENCE -->
     <section class="section container" id="experience">
-      <h2 class="section-title reveal"><span class="mono">04</span> Experience</h2>
+      <div class="section-head reveal">
+        <span class="section-kicker mono">04 / Background</span>
+        <h2 class="section-title">Experience &amp; education</h2>
+      </div>
       <ol class="timeline">
         <li class="reveal">
           <span class="when mono">Apr 2026 — Present</span>
@@ -333,27 +395,64 @@
           <p>Kanjirappally · APJ Abdul Kalam Technological University (KTU).</p>
         </li>
       </ol>
-      <p class="resume reveal"><a class="btn btn-ghost" href="resume.pdf" download="Shaun_Thomas_Ninan_Resume.pdf">Download résumé (PDF)</a></p>
+      <p class="resume reveal">
+        <a class="btn btn-ghost" href="resume.pdf" download="Shaun_Thomas_Ninan_Resume.pdf">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          Download résumé (PDF)
+        </a>
+      </p>
     </section>
 
     <!-- CONTACT -->
     <section class="section container contact" id="contact">
-      <h2 class="section-title reveal"><span class="mono">05</span> Let’s work together</h2>
+      <div class="section-head reveal">
+        <span class="section-kicker mono">05 / Connect</span>
+        <h2 class="section-title">Let’s work together</h2>
+      </div>
       <div class="contact-card reveal">
         <p>Have a project in mind, need a frontend developer, or want someone to steer delivery? I’d love to hear about it.</p>
-        <a class="btn btn-large" href="mailto:sthomasninan@gmail.com">sthomasninan@gmail.com</a>
+        <div class="contact-actions">
+          <a class="btn btn-large" href="mailto:sthomasninan@gmail.com">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+            sthomasninan@gmail.com
+          </a>
+          <button class="btn btn-ghost btn-copy" type="button" data-copy="sthomasninan@gmail.com" aria-label="Copy email address">
+            <svg class="icon-copy" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+            <svg class="icon-check" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+            <span class="copy-label">Copy email</span>
+          </button>
+        </div>
         <ul class="socials">
-          <li><a href="https://github.com/shaunthomasninan" target="_blank" rel="noopener">GitHub</a></li>
-          <li><a href="https://www.linkedin.com/in/shaunthomasninan" target="_blank" rel="noopener">LinkedIn</a></li>
+          <li>
+            <a href="https://github.com/shaunthomasninan" target="_blank" rel="noopener">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
+              GitHub
+            </a>
+          </li>
+          <li>
+            <a href="https://www.linkedin.com/in/shaunthomasninan" target="_blank" rel="noopener">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+              LinkedIn
+            </a>
+          </li>
         </ul>
       </div>
     </section>
   </main>
 
   <footer class="site-footer container">
-    <p>© <span id="year">2026</span> Shaun Thomas Ninan. Built with HTML, CSS &amp; a little JavaScript.</p>
+    <p>© <span id="year">2026</span> Shaun Thomas Ninan. All rights reserved.</p>
+    <a class="footer-top" href="#top">Back to top ↑</a>
   </footer>
 
-  <script src="script.js?v=4"></script>
+  <button class="back-to-top" id="back-to-top" type="button" aria-label="Scroll back to top">
+    <svg class="progress-ring" viewBox="0 0 44 44" aria-hidden="true">
+      <circle class="progress-ring-bg" cx="22" cy="22" r="19"></circle>
+      <circle class="progress-ring-fill" cx="22" cy="22" r="19"></circle>
+    </svg>
+    <svg class="arrow-up" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="18 15 12 9 6 15"/></svg>
+  </button>
+
+  <script src="script.js?v=5"></script>
 </body>
 </html>

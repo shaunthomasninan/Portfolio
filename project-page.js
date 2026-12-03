@@ -43,7 +43,7 @@
   const hero = el("section", "hero-wrap");
   const bg = el("div", "hero-bg");
   bg.setAttribute("aria-hidden", "true");
-  add(bg, el("span", "blob b1"), el("span", "blob b3"), el("div", "grid-lines"));
+  add(bg, el("div", "hero-ambient"), el("div", "grid-lines"));
   hero.appendChild(bg);
 
   const inner = el("div", "proj-hero container");
